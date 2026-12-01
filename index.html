@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5cab">
+<meta name="description" content="OPD supervisor shift checklist and turnover handoff">
+<link rel="manifest" href="manifest.webmanifest">
+<title>OPD Shift Desk</title>
+<style>
+:root{--blue:#075cab;--blue2:#eaf3fc;--ink:#172435;--muted:#65758a;--line:#d8e1eb;--bg:#f3f6fa;--white:#fff;--gold:#ffc220;--green:#17834b;--red:#b54747;--radius:16px}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(115deg,#064b91,#0b67bd);color:white;padding:16px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0b315522}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1400px;margin:auto}.brand{display:flex;align-items:center;gap:10px}.spark{width:36px;height:36px;border-radius:11px;background:var(--gold);display:grid;place-items:center;color:#123;font-weight:900;font-size:19px}.brand h1{font-size:19px;line-height:1.1;margin:0}.brand small{opacity:.85;font-size:11px;letter-spacing:.08em}
+header button{border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:10px;padding:9px 12px;font-weight:650}
+main{max-width:1400px;margin:auto;padding:16px;display:grid;gap:16px}
+.shiftbar{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field label,.small-label{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+input,textarea,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{outline:2px solid #8abcf0;border-color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:16px;align-items:start}
+.column{display:grid;gap:14px;min-width:0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px #18365308}
+.cardhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cardhead h2{font-size:14px;letter-spacing:.035em;margin:0;text-transform:uppercase}
+.num{width:25px;height:25px;border-radius:8px;background:var(--blue2);color:var(--blue);display:inline-grid;place-items:center;font-weight:900;margin-right:8px}
+.cardbody{padding:13px 15px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f5}
+.task:last-child{border-bottom:0}.task input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin:1px 0 0;flex:0 0 auto}
+.task span{flex:1}.task.done span{text-decoration:line-through;color:#8290a0}
+.hint{font-size:12px;color:var(--muted);margin:0 0 8px}
+.inline-note{background:#f7f9fc;border-left:3px solid var(--gold);padding:9px 11px;border-radius:7px;color:#44556b;font-size:12px;margin-top:8px}
+.progress-wrap{display:flex;align-items:center;gap:10px;min-width:110px}.progress{height:7px;background:#e7edf4;border-radius:99px;overflow:hidden;flex:1}.progress>i{display:block;height:100%;background:var(--green);width:0}
+.progress-label{font-size:11px;color:var(--muted);white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.ghost{background:#f0f3f7;color:#35465a}.btn.danger{background:#fff0f0;color:var(--red)}
+.btn:active{transform:translateY(1px)}
+.sweep-table{width:100%;border-collapse:collapse;font-size:13px}.sweep-table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:7px 5px;border-bottom:1px solid var(--line)}.sweep-table td{padding:5px;border-bottom:1px solid #edf1f5}.sweep-table input{padding:8px;border-radius:8px}
+.sweep-table .remove{border:0;background:none;color:#9aa7b5;font-size:19px}
+.training-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{resize:vertical;min-height:82px}
+.status{font-size:12px;color:var(--muted)}
+.summary{background:#f7f9fc;border:1px dashed #c9d5e2;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.foot{color:var(--muted);font-size:11px;text-align:center;padding:5px 0 16px}
+.history-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.history-panel.open{display:block}.history-list{display:grid;gap:9px}
+.history-item{border:1px solid var(--line);border-radius:12px;padding:11px;display:grid;gap:7px}
+.history-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.history-title{font-weight:800}.history-actions{display:flex;gap:7px;flex-wrap:wrap}
+.history-detail{background:#f7f9fc;border-radius:10px;padding:11px;white-space:pre-wrap;font-size:12px;max-height:340px;overflow:auto}
+.empty-history{color:var(--muted);font-size:13px;padding:16px;text-align:center}
+.history-pill{font-size:11px;border-radius:99px;background:#eaf3fc;color:#075cab;padding:4px 8px;font-weight:750}
+.btn.small{font-size:12px;padding:7px 9px}
+@media(max-width:430px){header .row{gap:6px}header button{padding:8px 9px;font-size:12px}}
+
+@media(max-width:760px){main{padding:10px}.layout{grid-template-columns:1fr}.shiftbar{grid-template-columns:1fr 1fr}.shiftbar .field:first-child{grid-column:span 2}.cardhead{padding:12px}.cardbody{padding:12px}}
+@media(min-width:761px){main{padding:18px}.layout{grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr)}}
+@media(min-width:1050px){.layout{grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr)}}
+@media(max-width:390px){.shiftbar{grid-template-columns:1fr}.shiftbar .field:first-child{grid-column:auto}.training-grid{grid-template-columns:1fr}.brand h1{font-size:17px}}
+@media (orientation:landscape) and (max-height:600px){header{padding-top:8px;padding-bottom:8px}.brand h1{font-size:16px}main{padding-top:9px}.shiftbar{padding:8px}.cardhead{padding:8px 12px}.cardbody{padding:8px 12px}.task{padding:5px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="spark">✦</div><div><h1>OPD Shift Desk</h1><small>SUPERVISOR CHECKLIST & HANDOFF</small></div></div>
+  <div class="row" style="justify-content:flex-end"><button id="historyBtn" type="button">▤ History</button><button id="newShift" type="button">＋ New shift</button></div>
+ </div>
+</header>
+<main>
+ <section class="shiftbar">
+  <div class="field"><label for="shiftDate">Shift date</label><input id="shiftDate" type="date"></div>
+  <div class="field"><label for="arrival">Arrival time</label><input id="arrival" type="time"></div>
+  <div class="field"><label for="shift">Shift</label><input id="shift" placeholder="e.g. 10 PM – 7 AM"></div>
+ </section>
+
+  <section class="history-panel" id="historyPanel" aria-label="Shift history">
+  <div class="cardhead"><h2>Shift history</h2><span class="status" id="historyCount">0 saved shifts</span></div>
+  <div class="cardbody">
+   <p class="hint">Past shifts are stored on this device only. Select a shift to review its turnover summary.</p>
+   <div id="historyList" class="history-list"><div class="empty-history">No saved shifts yet.</div></div>
+   <div id="historyDetail" style="display:none;margin-top:12px">
+    <div class="history-meta"><strong id="historyDetailTitle">Shift details</strong><button class="btn ghost small" id="closeHistoryDetail" type="button">Close details</button></div>
+    <div class="history-detail" id="historyDetailBody" style="margin-top:8px"></div>
+   </div>
+  </div>
+ </section>
+<div class="layout">
+  <section class="column">
+   <article class="card" data-section="admin">
+    <div class="cardhead"><h2><span class="num">1</span>Daily administrative checks</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+    <div class="cardbody">
+     <label class="task"><input type="checkbox" data-task="email"><span>Check email and review messages requiring action</span></label>
+     <label class="task"><input type="checkbox" data-task="medallia"><span>Check Medallia for surveys and clear / address them</span></label>
+     <label class="task"><input type="checkbox" data-task="nilpick"><span>Check NIL PICK report and clear / address outstanding items</span></label>
+    </div>
+   </article>
+
+   <article class="card" data-section="core">
+    <div class="cardhead"><h2><span class="num">2</span>CORE — based on arrival time</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+    <div class="cardbody">
+     <label class="task"><input type="checkbox" data-task="core_before"><span>Arrive before 7:00 a.m.: complete CORE</span></label>
+     <label class="task"><input type="checkbox" data-task="core_after"><span>Arrive after 7:00 a.m.: verify CORE has been completed</span></label>
+     <label class="task"><input type="checkbox" data-task="core_follow"><span>Follow up on any incomplete CORE items</span></label>
+     <div class="inline-note">Use the line that applies to your arrival time; the follow-up check can be used either way.</div>
+    </div>
+   </article>
+
+   <article class="card" data-section="staffing">
+    <div class="cardhead"><h2><span class="num">3</span>Staffing & scheduling</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/4</span></div></div>
+    <div class="cardbody">
+     <label class="task"><input type="checkbox" data-task="schedule"><span>Review schedule against callouts and late TAs</span></label>
+     <label class="task"><input type="checkbox" data-task="coverage"><span>Identify coverage gaps and make necessary adjustments</span></label>
+     <label class="task"><input type="checkbox" data-task="nextday"><span>Create the schedule / assignments for the next day</span></label>
+     <label class="task"><input type="checkbox" data-task="cbl"><span>Check who needs to complete CBLs</span></label>
+    </div>
+   </article>
+
+   <article class="card" data-section="training">
+    <div class="cardhead"><h2><span class="num">5</span>TA security sweep training</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+    <div class="cardbody">
+     <p class="hint">Side project — coaching and developing associates.</p>
+     <label class="task"><input type="checkbox" data-task="train_continue"><span>Continue training TAs on how to properly conduct security sweeps</span></label>
+     <label class="task"><input type="checkbox" data-task="train_identify"><span>Identify TAs who still need instruction or practice</span></label>
+     <label class="task"><input type="checkbox" data-task="train_verify"><span>Coach and verify understanding during training</span></label>
+     <label class="small-label" for="trained">TAs trained today</label><input id="trained" placeholder="Names of trained associates">
+    </div>
+   </article>
+
+   <article class="card" data-section="review">
+    <div class="cardhead"><h2><span class="num">6</span>End-of-shift review</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+    <div class="cardbody">
+     <label class="task"><input type="checkbox" data-task="review_tasks"><span>Daily tasks completed or outstanding items identified</span></label>
+     <label class="task"><input type="checkbox" data-task="review_communicated"><span>Outstanding items communicated to management</span></label>
+     <label class="task"><input type="checkbox" data-task="review_nextday"><span>Next-day schedule prepared</span></label>
+     <label class="small-label" for="carryover" style="margin-top:10px">Items to carry over</label>
+     <textarea id="carryover" placeholder="What still needs attention? Who owns the follow-up?"></textarea>
+    </div>
+   </article>
+  </section>
+
+  <section class="column">
+   <article class="card">
+    <div class="cardhead"><h2><span class="num">4</span>Security sweeps — assignment log</h2><span class="status" id="sweepCount">0 entries</span></div>
+    <div class="cardbody">
+     <p class="hint">Assign trained TAs to conduct sweeps every 30 minutes when possible. Record each assignment.</p>
+     <table class="sweep-table"><thead><tr><th style="width:35%">Time</th><th>TA name</th><th></th></tr></thead><tbody id="sweepRows"></tbody></table>
+     <div class="actions" style="margin-top:10px"><button class="btn secondary" id="addSweep" type="button">＋ Add sweep</button><button class="btn ghost" id="addNext" type="button">＋ Add next 30 min</button></div>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="cardhead"><h2>Shift notes</h2><span class="status">For the handoff</span></div>
+    <div class="cardbody">
+     <label class="small-label" for="notes">Important updates, issues, wins, or decisions</label>
+     <textarea id="notes" placeholder="Add context management should know..."></textarea>
+     <label class="small-label" for="followups" style="margin-top:10px">Follow-ups / owner</label>
+     <textarea id="followups" placeholder="Item — person responsible — due time"></textarea>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="cardhead"><h2>Management turnover email</h2><span class="status">Review before sending</span></div>
+    <div class="cardbody">
+     <label class="small-label" for="managerEmail">Management email address(es)</label>
+     <input id="managerEmail" type="text" placeholder="manager@company.com; lead@company.com">
+     <p class="hint" style="margin-top:6px">Separate multiple addresses with commas or semicolons. This stays on this device.</p>
+     <div class="actions" style="margin:10px 0"><button class="btn" id="previewEmail" type="button">Preview turnover email</button><button class="btn secondary" id="copyEmail" type="button">Copy summary</button><button class="btn ghost" id="saveHistory" type="button">Save shift to history</button></div>
+     <div id="emailPreview" class="summary">Your shift turnover summary will appear here.</div>
+     <div class="actions" style="margin-top:10px"><button class="btn" id="sendEmail" type="button">Open email app</button></div>
+     <p class="hint" style="margin:8px 0 0">Opens a prefilled email in your phone's email app. Check the recipients and details, then send. The app does not send automatically.</p>
+    </div>
+   </article>
+  </section>
+ </div>
+ <div class="foot">Your shift entries are saved locally on this device. Avoid entering customer personal information.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const storeKey='opd-shift-desk-v1';
+const fields=['shiftDate','arrival','shift','trained','carryover','notes','followups','managerEmail'];
+let sweeps=[];
+let shiftHistory=[];
+function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function save(){
+ const data={fields:{},checks:{},sweeps};
+ fields.forEach(id=>data.fields[id]=$('#'+id).value);
+ $$('[data-task]').forEach(x=>data.checks[x.dataset.task]=x.checked);
+ try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){}
+ updateProgress();
+}
+function load(){
+ let data={};try{data=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
+ fields.forEach(id=>{if(data.fields&&data.fields[id]!=null)$('#'+id).value=data.fields[id]});
+ if(!$('#shiftDate').value)$('#shiftDate').value=localDate();
+ $$('[data-task]').forEach(x=>x.checked=!!(data.checks&&data.checks[x.dataset.task]));
+ sweeps=Array.isArray(data.sweeps)?data.sweeps:[];
+ try{shiftHistory=JSON.parse(localStorage.getItem(storeKey+'-history')||'[]')}catch(e){shiftHistory=[]}
+ renderSweeps();updateProgress();renderHistory();
+}
+function updateProgress(){
+ $$('[data-section]').forEach(card=>{
+  const boxes=[...card.querySelectorAll('[data-task]')],done=boxes.filter(x=>x.checked).length;
+  const p=card.querySelector('.progress>i'),l=card.querySelector('.progress-label');
+  if(p)p.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  if(l)l.textContent=`${done}/${boxes.length}`;
+  boxes.forEach(x=>x.closest('.task').classList.toggle('done',x.checked));
+ });
+}
+function renderSweeps(){
+ const tbody=$('#sweepRows');tbody.innerHTML='';
+ sweeps.forEach((s,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input aria-label="Sweep time ${i+1}" type="time" value="${s.time||''}" data-sweep-time="${i}"></td><td><input aria-label="TA name ${i+1}" placeholder="Associate name" value="${escapeHtml(s.name||'')}" data-sweep-name="${i}"></td><td><button class="remove" type="button" data-remove="${i}" aria-label="Remove row">×</button></td>`;
+  tbody.appendChild(tr);
+ });
+ $('#sweepCount').textContent=`${sweeps.length} ${sweeps.length===1?'entry':'entries'}`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addSweep(time=''){
+ sweeps.push({time,name:''});renderSweeps();save();
+}
+function addNext(){
+ let last=sweeps.slice().reverse().find(s=>s.time)?.time;
+ if(!last)last=$('#arrival').value||'07:00';
+ let [h,m]=last.split(':').map(Number),d=new Date();d.setHours(h,m+30,0,0);
+ addSweep(`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`);
+}
+function completedLabels(){return $$('[data-task]:checked').map(x=>x.closest('label').innerText.trim())}
+function pendingLabels(){return $$('[data-task]:not(:checked)').map(x=>x.closest('label').innerText.trim())}
+function makeEmail(){
+ const date=$('#shiftDate').value||'Date not entered',shift=$('#shift').value||'Shift not entered',arrival=$('#arrival').value||'Not entered';
+ const checks=$$('[data-task]'),done=checks.filter(x=>x.checked).length;
+ const sweepText=sweeps.filter(s=>s.time||s.name).map(s=>`• ${s.time||'Time not entered'} — ${s.name||'TA not entered'}`).join('\n')||'• No sweep assignments recorded';
+ const trained=$('#trained').value.trim()||'Not recorded';
+ const completed=completedLabels().map(x=>'• '+x).join('\n')||'• None checked';
+ const pending=pendingLabels().map(x=>'• '+x).join('\n')||'• None — all checklist items checked';
+ const notes=$('#notes').value.trim()||'None recorded';
+ const follow=$('#followups').value.trim()||'None recorded';
+ const carry=$('#carryover').value.trim()||'None recorded';
+ const body=`OPD SHIFT TURNOVER\nDate: ${date}\nShift: ${shift}\nArrival: ${arrival}\nChecklist progress: ${done}/${checks.length} items checked\n\nCOMPLETED\n${completed}\n\nSTILL OPEN / NEEDS FOLLOW-UP\n${pending}\n\nSECURITY SWEEP ASSIGNMENTS\n${sweepText}\n\nTAs trained on security sweeps: ${trained}\n\nSHIFT NOTES\n${notes}\n\nFOLLOW-UPS / OWNER\n${follow}\n\nITEMS TO CARRY OVER\n${carry}\n\nThank you,\nOPD Supervisor`;
+ const subject=`OPD Shift Turnover — ${date} — ${shift}`;
+ return {subject,body};
+}
+
+function currentSnapshot(){
+ const email=makeEmail(),data={fields:{},checks:{},sweeps:JSON.parse(JSON.stringify(sweeps)),subject:email.subject,body:email.body,savedAt:new Date().toISOString()};
+ fields.forEach(id=>data.fields[id]=$('#'+id).value);
+ $$('[data-task]').forEach(x=>data.checks[x.dataset.task]=x.checked);
+ data.date=$('#shiftDate').value||localDate();data.shift=$('#shift').value||'Shift not entered';
+ data.completed=$$('[data-task]:checked').length;data.total=$$('[data-task]').length;return data;
+}
+function persistHistory(){
+ try{localStorage.setItem(storeKey+'-history',JSON.stringify(shiftHistory))}catch(e){alert('Could not save history. Device storage may be full.')}
+ renderHistory();
+}
+function saveToHistory(showMessage=true){
+ const snap=currentSnapshot(),sig=[snap.date,snap.shift,snap.body].join('|');
+ const i=shiftHistory.findIndex(x=>[x.date,x.shift,x.body].join('|')===sig);
+ if(i>=0)shiftHistory[i]=snap;else shiftHistory.unshift(snap);
+ shiftHistory=shiftHistory.slice(0,100);persistHistory();
+ if(showMessage)alert(i>=0?'This shift history entry was updated.':'Shift saved to history.');
+}
+function renderHistory(){
+ const list=$('#historyList');if(!list)return;
+ $('#historyCount').textContent=`${shiftHistory.length} ${shiftHistory.length===1?'saved shift':'saved shifts'}`;
+ if(!shiftHistory.length){list.innerHTML='<div class="empty-history">No saved shifts yet. Use “Save shift to history” before ending a shift.</div>';return}
+ list.innerHTML='';
+ shiftHistory.forEach((s,i)=>{
+  const item=document.createElement('div');item.className='history-item';
+  const meta=document.createElement('div');meta.className='history-meta';
+  const left=document.createElement('div'),title=document.createElement('div'),sub=document.createElement('div');
+  title.className='history-title';title.textContent=s.date||'Undated shift';sub.className='status';sub.textContent=s.shift||'Shift not entered';left.append(title,sub);
+  const pill=document.createElement('span');pill.className='history-pill';pill.textContent=`${s.completed||0}/${s.total||0} checked`;meta.append(left,pill);
+  const actions=document.createElement('div');actions.className='history-actions';
+  const view=document.createElement('button');view.className='btn secondary small';view.type='button';view.textContent='View turnover';view.onclick=()=>showHistoryDetail(i);
+  const restore=document.createElement('button');restore.className='btn ghost small';restore.type='button';restore.textContent='Restore shift';restore.onclick=()=>restoreHistory(i);
+  const del=document.createElement('button');del.className='btn danger small';del.type='button';del.textContent='Delete';del.onclick=()=>deleteHistory(i);
+  actions.append(view,restore,del);item.append(meta,actions);list.append(item);
+ });
+}
+function showHistoryDetail(i){
+ const s=shiftHistory[i];if(!s)return;
+ $('#historyDetailTitle').textContent=`${s.date||'Undated'} — ${s.shift||'Shift'}`;
+ $('#historyDetailBody').textContent=`Subject: ${s.subject||'OPD Shift Turnover'}\n\n${s.body||'No turnover summary saved.'}`;
+ $('#historyDetail').style.display='block';
+}
+function deleteHistory(i){
+ const s=shiftHistory[i];if(!s||!confirm(`Delete the saved shift for ${s.date||'this date'}? This cannot be undone.`))return;
+ shiftHistory.splice(i,1);persistHistory();$('#historyDetail').style.display='none';
+}
+function restoreHistory(i){
+ const s=shiftHistory[i];if(!s||!confirm('Restore this saved shift into the active checklist? Current entries will be replaced.'))return;
+ fields.forEach(id=>$('#'+id).value=s.fields?.[id]??'');
+ $$('[data-task]').forEach(x=>x.checked=!!s.checks?.[x.dataset.task]);
+ sweeps=Array.isArray(s.sweeps)?JSON.parse(JSON.stringify(s.sweeps)):[];
+ renderSweeps();save();$('#historyPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function preview(){const e=makeEmail();$('#emailPreview').textContent=`Subject: ${e.subject}\n\n${e.body}`;return e}
+$$('[data-task]').forEach(x=>x.addEventListener('change',save));
+fields.forEach(id=>$('#'+id).addEventListener('input',save));
+$('#arrival').addEventListener('change',save);
+$('#sweepRows').addEventListener('input',e=>{
+ const t=e.target.closest('[data-sweep-time]'),n=e.target.closest('[data-sweep-name]');
+ if(t)sweeps[+t.dataset.sweepTime].time=t.value;
+ if(n)sweeps[+n.dataset.sweepName].name=n.value;
+ save();
+});
+$('#sweepRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){sweeps.splice(+b.dataset.remove,1);renderSweeps();save()}});
+$('#addSweep').addEventListener('click',()=>addSweep());
+$('#addNext').addEventListener('click',addNext);
+$('#historyBtn').addEventListener('click',()=>{$('#historyPanel').classList.toggle('open');if($('#historyPanel').classList.contains('open'))renderHistory()});
+$('#saveHistory').addEventListener('click',()=>saveToHistory(true));
+$('#closeHistoryDetail').addEventListener('click',()=>$('#historyDetail').style.display='none');
+$('#previewEmail').addEventListener('click',preview);
+$('#copyEmail').addEventListener('click',async()=>{const e=preview();try{await navigator.clipboard.writeText(`Subject: ${e.subject}\n\n${e.body}`);$('#copyEmail').textContent='Copied!';setTimeout(()=>$('#copyEmail').textContent='Copy summary',1600)}catch(err){alert('Copy is unavailable in this browser. Use Preview and select the text.')}});
+$('#sendEmail').addEventListener('click',()=>{
+ const e=preview(),to=$('#managerEmail').value.trim();
+ const url='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(e.subject)+'&body='+encodeURIComponent(e.body);
+ location.href=url;
+});
+$('#newShift').addEventListener('click',()=>{
+ if(!confirm('Start a new shift? Your current shift will first be saved to history, then the checklist and notes will be cleared.'))return;
+ saveToHistory(false);
+ localStorage.removeItem(storeKey);sweeps=[];fields.forEach(id=>$('#'+id).value='');$$('[data-task]').forEach(x=>x.checked=false);$('#shiftDate').value=localDate();renderSweeps();save();$('#emailPreview').textContent='Your shift turnover summary will appear here.';
+});
+load();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
