@@ -1,7 +1,7 @@
 {
   "name": "OPD Shift Desk",
   "short_name": "OPD Desk",
-  "description": "OPD supervisor checklist, security sweep log, and shift turnover",
+  "description": "OPD supervisor checklist, shift turnover, and personal notes",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -45,3 +45,16 @@ APP ICON UPDATE
 - Added 192x192 and 512x512 PNG icons.
 - Added a 512x512 maskable icon for Android adaptive icon cropping.
 - Updated the web app manifest and service worker cache.
+
+
+PERSONAL NOTES (v4)
+- Open Notes from the top bar to use a Google Keep / Samsung Notes-style note board.
+- Create, edit, search, color, pin, and delete notes.
+- Notes are stored separately on this device and are not cleared when starting a new shift.
+- Notes do not sync automatically to other devices.
+
+
+DAILY ADMINISTRATIVE CHECKS UPDATE (v5)
+- Added a Safety Observations task under Daily Administrative Checks.
+- Task: Complete safety observations and document hazards or corrective actions.
+- Updated service worker cache so hosted devices can receive the new version.

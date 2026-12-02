@@ -52,6 +52,30 @@ textarea{resize:vertical;min-height:82px}
 .empty-history{color:var(--muted);font-size:13px;padding:16px;text-align:center}
 .history-pill{font-size:11px;border-radius:99px;background:#eaf3fc;color:#075cab;padding:4px 8px;font-weight:750}
 .btn.small{font-size:12px;padding:7px 9px}
+
+.notes-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.notes-panel.open{display:block}
+.notes-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.notes-toolbar input{flex:1;min-width:180px}
+.note-editor{display:none;border:1px solid var(--line);border-radius:14px;padding:12px;background:#f8fafc;margin-bottom:14px}
+.note-editor.open{display:grid;gap:9px}
+.note-editor textarea{min-height:120px;background:#fff}
+.note-editor .note-title{font-weight:750}
+.note-editor-bottom{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note-colors{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.note-color{width:27px;height:27px;border-radius:50%;border:2px solid #b9c4d0;padding:0;cursor:pointer}
+.note-color[aria-pressed="true"]{outline:2px solid var(--blue);outline-offset:2px}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:11px}
+.note-card{border:1px solid #d9e0e8;border-radius:13px;padding:12px;min-height:130px;display:flex;flex-direction:column;gap:8px;break-inside:avoid}
+.note-card h3{font-size:15px;margin:0;overflow-wrap:anywhere}
+.note-card p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;flex:1;max-height:190px;overflow:hidden;color:#34465a}
+.note-card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.note-card-actions{display:flex;gap:5px;flex-wrap:wrap}
+.note-card-actions button{border:0;background:#ffffffb8;color:#30445a;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:750}
+.note-date{font-size:10px;color:#64748b}
+.notes-empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:12px;grid-column:1/-1}
+@media(max-width:430px){.notes-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr))}.note-card{padding:10px}}
+
 @media(max-width:430px){header .row{gap:6px}header button{padding:8px 9px;font-size:12px}}
 
 @media(max-width:760px){main{padding:10px}.layout{grid-template-columns:1fr}.shiftbar{grid-template-columns:1fr 1fr}.shiftbar .field:first-child{grid-column:span 2}.cardhead{padding:12px}.cardbody{padding:12px}}
@@ -65,7 +89,7 @@ textarea{resize:vertical;min-height:82px}
 <header>
  <div class="top">
   <div class="brand"><div class="spark">✦</div><div><h1>OPD Shift Desk</h1><small>SUPERVISOR CHECKLIST & HANDOFF</small></div></div>
-  <div class="row" style="justify-content:flex-end"><button id="historyBtn" type="button">▤ History</button><button id="newShift" type="button">＋ New shift</button></div>
+  <div class="row" style="justify-content:flex-end"><button id="notesBtn" type="button">▧ Notes</button><button id="historyBtn" type="button">▤ History</button><button id="newShift" type="button">＋ New shift</button></div>
  </div>
 </header>
 <main>
@@ -86,14 +110,35 @@ textarea{resize:vertical;min-height:82px}
    </div>
   </div>
  </section>
+ <section class="notes-panel" id="notesPanel" aria-label="Personal notes">
+  <div class="cardhead"><h2>My notes</h2><span class="status" id="notesCount">0 notes</span></div>
+  <div class="cardbody">
+   <p class="hint">Quick notes for reminders, coaching ideas, shift observations, and things to follow up. Notes stay on this device and are separate from shift history.</p>
+   <div class="notes-toolbar"><input id="noteSearch" type="search" placeholder="Search your notes…" aria-label="Search notes"><button class="btn" id="newNoteBtn" type="button">＋ New note</button></div>
+   <div class="note-editor" id="noteEditor">
+    <input id="noteTitle" class="note-title" maxlength="120" placeholder="Title (optional)" aria-label="Note title">
+    <textarea id="noteBody" maxlength="12000" placeholder="Write your note…" aria-label="Note text"></textarea>
+    <div class="note-editor-bottom"><div class="note-colors" id="noteColors" aria-label="Note color">
+     <button class="note-color" type="button" data-color="yellow" aria-label="Yellow" aria-pressed="true" style="background:#fff2b8"></button>
+     <button class="note-color" type="button" data-color="green" aria-label="Green" aria-pressed="false" style="background:#d9f2df"></button>
+     <button class="note-color" type="button" data-color="blue" aria-label="Blue" aria-pressed="false" style="background:#dcecff"></button>
+     <button class="note-color" type="button" data-color="pink" aria-label="Pink" aria-pressed="false" style="background:#ffe0e8"></button>
+     <button class="note-color" type="button" data-color="purple" aria-label="Purple" aria-pressed="false" style="background:#eee3ff"></button>
+     <button class="note-color" type="button" data-color="white" aria-label="White" aria-pressed="false" style="background:#fff"></button>
+    </div><div class="actions"><button class="btn ghost" id="cancelNote" type="button">Cancel</button><button class="btn" id="saveNote" type="button">Save note</button></div></div>
+   </div>
+   <div class="notes-grid" id="notesGrid"><div class="notes-empty">No notes yet. Tap “New note” to create your first one.</div></div>
+  </div>
+ </section>
 <div class="layout">
   <section class="column">
    <article class="card" data-section="admin">
-    <div class="cardhead"><h2><span class="num">1</span>Daily administrative checks</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+    <div class="cardhead"><h2><span class="num">1</span>Daily administrative checks</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/4</span></div></div>
     <div class="cardbody">
      <label class="task"><input type="checkbox" data-task="email"><span>Check email and review messages requiring action</span></label>
      <label class="task"><input type="checkbox" data-task="medallia"><span>Check Medallia for surveys and clear / address them</span></label>
      <label class="task"><input type="checkbox" data-task="nilpick"><span>Check NIL PICK report and clear / address outstanding items</span></label>
+     <label class="task"><input type="checkbox" data-task="safety_observations"><span>Complete safety observations and document hazards or corrective actions</span></label>
     </div>
    </article>
 
@@ -179,6 +224,8 @@ textarea{resize:vertical;min-height:82px}
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const storeKey='opd-shift-desk-v1';
+const notesKey='opd-shift-desk-notes-v1';
+let personalNotes=[];let editingNoteId=null;let selectedNoteColor='yellow';
 const fields=['shiftDate','arrival','shift','trained','carryover','notes','followups','managerEmail'];
 let sweeps=[];
 let shiftHistory=[];
@@ -298,6 +345,14 @@ function restoreHistory(i){
  renderSweeps();save();$('#historyPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
 }
 
+const notePalette={yellow:'#fff2b8',green:'#d9f2df',blue:'#dcecff',pink:'#ffe0e8',purple:'#eee3ff',white:'#ffffff'};
+function saveNotes(){try{localStorage.setItem(notesKey,JSON.stringify(personalNotes))}catch(e){alert('Could not save notes. Device storage may be full.')}renderNotes()}
+function openNoteEditor(note=null){editingNoteId=note?.id||null;$('#noteTitle').value=note?.title||'';$('#noteBody').value=note?.body||'';setNoteColor(note?.color||'yellow');$('#noteEditor').classList.add('open');$('#saveNote').textContent=note?'Update note':'Save note';$('#noteTitle').focus()}
+function closeNoteEditor(){$('#noteEditor').classList.remove('open');$('#noteTitle').value='';$('#noteBody').value='';editingNoteId=null;setNoteColor('yellow')}
+function setNoteColor(color){selectedNoteColor=notePalette[color]?color:'yellow';$$('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===selectedNoteColor)))}
+function saveNote(){const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title&&!body){alert('Write something before saving your note.');return}const now=new Date().toISOString();if(editingNoteId){const n=personalNotes.find(x=>x.id===editingNoteId);if(n){n.title=title;n.body=body;n.color=selectedNoteColor;n.updatedAt=now}}else{personalNotes.unshift({id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,body,color:selectedNoteColor,pinned:false,createdAt:now,updatedAt:now})}saveNotes();closeNoteEditor()}
+function renderNotes(){const grid=$('#notesGrid');if(!grid)return;const q=$('#noteSearch').value.trim().toLowerCase();const filtered=personalNotes.filter(n=>!q||`${n.title} ${n.body}`.toLowerCase().includes(q)).sort((a,b)=>(Number(!!b.pinned)-Number(!!a.pinned))||new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));$('#notesCount').textContent=`${personalNotes.length} ${personalNotes.length===1?'note':'notes'}`;grid.innerHTML='';if(!filtered.length){const empty=document.createElement('div');empty.className='notes-empty';empty.textContent=personalNotes.length?'No notes match your search.':'No notes yet. Tap “New note” to create your first one.';grid.append(empty);return}filtered.forEach(n=>{const card=document.createElement('article');card.className='note-card';card.style.background=notePalette[n.color]||'#fff';const title=document.createElement('h3');title.textContent=n.title||'Untitled note';const body=document.createElement('p');body.textContent=n.body;const foot=document.createElement('div');foot.className='note-card-foot';const date=document.createElement('span');date.className='note-date';date.textContent=(n.pinned?'📌 Pinned · ':'')+new Date(n.updatedAt||n.createdAt).toLocaleDateString();const actions=document.createElement('div');actions.className='note-card-actions';const pin=document.createElement('button');pin.type='button';pin.textContent=n.pinned?'Unpin':'Pin';pin.setAttribute('aria-label',n.pinned?'Unpin note':'Pin note');pin.onclick=()=>{n.pinned=!n.pinned;n.updatedAt=new Date().toISOString();saveNotes()};const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.onclick=()=>openNoteEditor(n);const del=document.createElement('button');del.type='button';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this note?')){personalNotes=personalNotes.filter(x=>x.id!==n.id);saveNotes()}};actions.append(pin,edit,del);foot.append(date,actions);card.append(title,body,foot);grid.append(card)})}
+function loadNotes(){try{personalNotes=JSON.parse(localStorage.getItem(notesKey)||'[]');if(!Array.isArray(personalNotes))personalNotes=[]}catch(e){personalNotes=[]}renderNotes()}
 function preview(){const e=makeEmail();$('#emailPreview').textContent=`Subject: ${e.subject}\n\n${e.body}`;return e}
 $$('[data-task]').forEach(x=>x.addEventListener('change',save));
 fields.forEach(id=>$('#'+id).addEventListener('input',save));
@@ -326,7 +381,9 @@ $('#newShift').addEventListener('click',()=>{
  saveToHistory(false);
  localStorage.removeItem(storeKey);sweeps=[];fields.forEach(id=>$('#'+id).value='');$$('[data-task]').forEach(x=>x.checked=false);$('#shiftDate').value=localDate();renderSweeps();save();$('#emailPreview').textContent='Your shift turnover summary will appear here.';
 });
-load();
+$('#notesBtn').addEventListener('click',()=>{$('#notesPanel').classList.toggle('open');if($('#notesPanel').classList.contains('open')){renderNotes();$('#notesPanel').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#newNoteBtn').addEventListener('click',()=>openNoteEditor());$('#saveNote').addEventListener('click',saveNote);$('#cancelNote').addEventListener('click',closeNoteEditor);$('#noteSearch').addEventListener('input',renderNotes);$('#noteColors').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(b)setNoteColor(b.dataset.color)});
+load();loadNotes();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
