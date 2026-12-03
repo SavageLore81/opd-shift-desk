@@ -54,7 +54,13 @@ textarea{resize:vertical;min-height:82px}
 .btn.small{font-size:12px;padding:7px 9px}
 
 .notes-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.notes-panel.open{display:block}
+ .notes-panel.open{display:block}
+/* Dedicated full-screen app views for Notes and History */
+body.view-notes .shiftbar,body.view-notes .layout,body.view-notes #historyPanel,body.view-history .shiftbar,body.view-history .layout,body.view-history #notesPanel{display:none!important}
+body.view-notes #notesPanel,body.view-history #historyPanel{display:block!important;min-height:calc(100dvh - 100px)}
+body.view-notes main,body.view-history main{max-width:1000px}
+.view-back{margin-left:auto}
+
 .notes-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .notes-toolbar input{flex:1;min-width:180px}
 .note-editor{display:none;border:1px solid var(--line);border-radius:14px;padding:12px;background:#f8fafc;margin-bottom:14px}
@@ -100,7 +106,7 @@ textarea{resize:vertical;min-height:82px}
  </section>
 
   <section class="history-panel" id="historyPanel" aria-label="Shift history">
-  <div class="cardhead"><h2>Shift history</h2><span class="status" id="historyCount">0 saved shifts</span></div>
+  <div class="cardhead"><h2>Shift history</h2><span class="status" id="historyCount">0 saved shifts</span><button class="btn ghost small view-back" type="button" data-back-checklist>← Checklist</button></div>
   <div class="cardbody">
    <p class="hint">Past shifts are stored on this device only. Select a shift to review its turnover summary.</p>
    <div id="historyList" class="history-list"><div class="empty-history">No saved shifts yet.</div></div>
@@ -111,7 +117,7 @@ textarea{resize:vertical;min-height:82px}
   </div>
  </section>
  <section class="notes-panel" id="notesPanel" aria-label="Personal notes">
-  <div class="cardhead"><h2>My notes</h2><span class="status" id="notesCount">0 notes</span></div>
+  <div class="cardhead"><h2>My notes</h2><span class="status" id="notesCount">0 notes</span><button class="btn ghost small view-back" type="button" data-back-checklist>← Checklist</button></div>
   <div class="cardbody">
    <p class="hint">Quick notes for reminders, coaching ideas, shift observations, and things to follow up. Notes stay on this device and are separate from shift history.</p>
    <div class="notes-toolbar"><input id="noteSearch" type="search" placeholder="Search your notes…" aria-label="Search notes"><button class="btn" id="newNoteBtn" type="button">＋ New note</button></div>
@@ -366,7 +372,7 @@ $('#sweepRows').addEventListener('input',e=>{
 $('#sweepRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){sweeps.splice(+b.dataset.remove,1);renderSweeps();save()}});
 $('#addSweep').addEventListener('click',()=>addSweep());
 $('#addNext').addEventListener('click',addNext);
-$('#historyBtn').addEventListener('click',()=>{$('#historyPanel').classList.toggle('open');if($('#historyPanel').classList.contains('open'))renderHistory()});
+$('#historyBtn').addEventListener('click',()=>{document.body.classList.remove('view-notes');document.body.classList.add('view-history');$('#historyPanel').classList.add('open');$('#notesPanel').classList.remove('open');renderHistory();window.scrollTo({top:0,behavior:'smooth'})});
 $('#saveHistory').addEventListener('click',()=>saveToHistory(true));
 $('#closeHistoryDetail').addEventListener('click',()=>$('#historyDetail').style.display='none');
 $('#previewEmail').addEventListener('click',preview);
@@ -381,7 +387,8 @@ $('#newShift').addEventListener('click',()=>{
  saveToHistory(false);
  localStorage.removeItem(storeKey);sweeps=[];fields.forEach(id=>$('#'+id).value='');$$('[data-task]').forEach(x=>x.checked=false);$('#shiftDate').value=localDate();renderSweeps();save();$('#emailPreview').textContent='Your shift turnover summary will appear here.';
 });
-$('#notesBtn').addEventListener('click',()=>{$('#notesPanel').classList.toggle('open');if($('#notesPanel').classList.contains('open')){renderNotes();$('#notesPanel').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#notesBtn').addEventListener('click',()=>{document.body.classList.remove('view-history');document.body.classList.add('view-notes');$('#notesPanel').classList.add('open');$('#historyPanel').classList.remove('open');renderNotes();window.scrollTo({top:0,behavior:'smooth'})});
+$$('[data-back-checklist]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('view-notes','view-history');$('#notesPanel').classList.remove('open');$('#historyPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}));
 $('#newNoteBtn').addEventListener('click',()=>openNoteEditor());$('#saveNote').addEventListener('click',saveNote);$('#cancelNote').addEventListener('click',closeNoteEditor);$('#noteSearch').addEventListener('input',renderNotes);$('#noteColors').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(b)setNoteColor(b.dataset.color)});
 load();loadNotes();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
