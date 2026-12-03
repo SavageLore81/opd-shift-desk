@@ -13,3 +13,5 @@ Included features:
 Update your hosted GitHub Pages project by uploading all seven files from this ZIP to the repository root (main branch), replacing existing files, then committing. The service worker cache version is updated so the browser can fetch the new interface. Reopen the installed app after the site updates; a force-close and reopen may help.
 
 Notes and shift history remain local to each device/browser. The turnover email is prepared for review and sending; it is not sent automatically.
+
+Version 7: Removed the Shift Notes handoff card. Use the separate Notes screen for personal notes. Shift turnover email no longer includes the removed Shift Notes and Follow-ups fields. Personal Notes and saved Shift History remain stored locally.
