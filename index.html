@@ -168,19 +168,17 @@ body.view-notes main,body.view-history main{max-width:1000px}
     </div>
    </article>
 
-   <article class="card" data-section="training">
-    <div class="cardhead"><h2><span class="num">5</span>TA security sweep training</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+   <article class="card">
+    <div class="cardhead"><h2><span class="num">4</span>Security sweeps — assignment log</h2><span class="status" id="sweepCount">0 entries</span></div>
     <div class="cardbody">
-     <p class="hint">Side project — coaching and developing associates.</p>
-     <label class="task"><input type="checkbox" data-task="train_continue"><span>Continue training TAs on how to properly conduct security sweeps</span></label>
-     <label class="task"><input type="checkbox" data-task="train_identify"><span>Identify TAs who still need instruction or practice</span></label>
-     <label class="task"><input type="checkbox" data-task="train_verify"><span>Follow-up and verify understanding</span></label>
-     <label class="small-label" for="trained">TAs trained today</label><input id="trained" placeholder="Names of trained associates">
+     <p class="hint">Assign TAs to conduct sweeps every 30 minutes when possible. Record each assignment.</p>
+     <table class="sweep-table"><thead><tr><th style="width:35%">Time</th><th>TA name</th><th></th></tr></thead><tbody id="sweepRows"></tbody></table>
+     <div class="actions" style="margin-top:10px"><button class="btn secondary" id="addSweep" type="button">＋ Add sweep</button><button class="btn ghost" id="addNext" type="button">＋ Add next 30 min</button></div>
     </div>
    </article>
 
    <article class="card" data-section="review">
-    <div class="cardhead"><h2><span class="num">6</span>End-of-shift review</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/2</span></div></div>
+    <div class="cardhead"><h2><span class="num">5</span>End-of-shift review</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/2</span></div></div>
     <div class="cardbody">
      <label class="task"><input type="checkbox" data-task="review_tasks"><span>Daily tasks completed or outstanding items identified</span></label>
      <label class="task"><input type="checkbox" data-task="review_communicated"><span>Outstanding items communicated to management</span></label>
@@ -191,15 +189,6 @@ body.view-notes main,body.view-history main{max-width:1000px}
   </section>
 
   <section class="column">
-   <article class="card">
-    <div class="cardhead"><h2><span class="num">4</span>Security sweeps — assignment log</h2><span class="status" id="sweepCount">0 entries</span></div>
-    <div class="cardbody">
-     <p class="hint">Assign trained TAs to conduct sweeps every 30 minutes when possible. Record each assignment.</p>
-     <table class="sweep-table"><thead><tr><th style="width:35%">Time</th><th>TA name</th><th></th></tr></thead><tbody id="sweepRows"></tbody></table>
-     <div class="actions" style="margin-top:10px"><button class="btn secondary" id="addSweep" type="button">＋ Add sweep</button><button class="btn ghost" id="addNext" type="button">＋ Add next 30 min</button></div>
-    </div>
-   </article>
-
    <article class="card">
     <div class="cardhead"><h2>Management turnover email</h2><span class="status">Review before sending</span></div>
     <div class="cardbody">
@@ -221,7 +210,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const storeKey='opd-shift-desk-v1';
 const notesKey='opd-shift-desk-notes-v1';
 let personalNotes=[];let editingNoteId=null;let selectedNoteColor='yellow';
-const fields=['shiftDate','arrival','shift','trained','carryover','managerEmail'];
+const fields=['shiftDate','arrival','shift','carryover','managerEmail'];
 let sweeps=[];
 let shiftHistory=[];
 function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -275,11 +264,10 @@ function makeEmail(){
  const date=$('#shiftDate').value||'Date not entered',shift=$('#shift').value||'Shift not entered',arrival=$('#arrival').value||'Not entered';
  const checks=$$('[data-task]'),done=checks.filter(x=>x.checked).length;
  const sweepText=sweeps.filter(s=>s.time||s.name).map(s=>`• ${s.time||'Time not entered'} — ${s.name||'TA not entered'}`).join('\n')||'• No sweep assignments recorded';
- const trained=$('#trained').value.trim()||'Not recorded';
  const completed=completedLabels().map(x=>'• '+x).join('\n')||'• None checked';
  const pending=pendingLabels().map(x=>'• '+x).join('\n')||'• None — all checklist items checked';
  const carry=$('#carryover').value.trim()||'None recorded';
- const body=`OPD SHIFT TURNOVER\nDate: ${date}\nShift: ${shift}\nArrival: ${arrival}\nChecklist progress: ${done}/${checks.length} items checked\n\nCOMPLETED\n${completed}\n\nSTILL OPEN / NEEDS FOLLOW-UP\n${pending}\n\nSECURITY SWEEP ASSIGNMENTS\n${sweepText}\n\nTAs trained on security sweeps: ${trained}\n\nITEMS TO CARRY OVER\n${carry}\n\nThank you,\nOPD Supervisor`;
+ const body=`OPD SHIFT TURNOVER\nDate: ${date}\nShift: ${shift}\nArrival: ${arrival}\nChecklist progress: ${done}/${checks.length} items checked\n\nCOMPLETED\n${completed}\n\nSTILL OPEN / NEEDS FOLLOW-UP\n${pending}\n\nSECURITY SWEEP ASSIGNMENTS\n${sweepText}\n\nITEMS TO CARRY OVER\n${carry}\n\nThank you,\nOPD Supervisor`;
  const subject=`OPD Shift Turnover — ${date} — ${shift}`;
  return {subject,body};
 }
