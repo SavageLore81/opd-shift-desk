@@ -139,6 +139,12 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#0071ce;box-shado
  header button{padding:8px 10px}
 }
 
+
+/* Keep checklist section titles on a single line, including narrow phone screens */
+.cardhead h2{white-space:nowrap;min-width:0;flex:1 1 auto;font-size:clamp(9px,2.65vw,13px);letter-spacing:.025em}
+.cardhead h2 .num{flex:0 0 auto;margin-right:5px}
+.cardhead{gap:7px}
+
 </style>
 </head>
 <body>
@@ -199,7 +205,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#0071ce;box-shado
    </article>
 
    <article class="card" data-section="core">
-    <div class="cardhead"><h2><span class="num">2</span>CORE — based on arrival time</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
+    <div class="cardhead"><h2><span class="num">2</span>CORE</h2><div class="progress-wrap"><div class="progress"><i></i></div><span class="progress-label">0/3</span></div></div>
     <div class="cardbody">
      <label class="task"><input type="checkbox" data-task="core_before"><span>Arrive before 7:00 a.m.: complete CORE</span></label>
      <label class="task"><input type="checkbox" data-task="core_after"><span>Arrive after 7:00 a.m.: verify CORE has been completed</span></label>
@@ -219,7 +225,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#0071ce;box-shado
    </article>
 
    <article class="card">
-    <div class="cardhead"><h2><span class="num">4</span>Security sweeps — assignment log</h2><span class="status" id="sweepCount">0 entries</span></div>
+    <div class="cardhead"><h2><span class="num">4</span>Security Sweep Log</h2><span class="status" id="sweepCount">0 entries</span></div>
     <div class="cardbody">
      <p class="hint">Assign TAs to conduct sweeps every 30 minutes when possible. Record each assignment.</p>
      <table class="sweep-table"><thead><tr><th style="width:35%">Time</th><th>TA name</th><th></th></tr></thead><tbody id="sweepRows"></tbody></table>
