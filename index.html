@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b5cab">
+<meta name="theme-color" content="#006fc9">
 <meta name="description" content="OPD supervisor shift checklist and turnover handoff">
 <link rel="manifest" href="manifest.webmanifest">
 <title>OPD Shift Desk</title>
@@ -35,7 +35,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid #8abcf0;border-color:v
 .row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
 .btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.ghost{background:#f0f3f7;color:#35465a}.btn.danger{background:#fff0f0;color:var(--red)}
 .btn:active{transform:translateY(1px)}
-.sweep-table{width:100%;border-collapse:collapse;font-size:13px}.sweep-table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:7px 5px;border-bottom:1px solid var(--line)}.sweep-table td{padding:5px;border-bottom:1px solid #edf1f5}.sweep-table input{padding:8px;border-radius:8px}
+.sweep-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sweep-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfe}.sweep-table{width:100%;border-collapse:collapse;font-size:13px}.sweep-table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:7px 5px;border-bottom:1px solid var(--line)}.sweep-table td{padding:5px;border-bottom:1px solid #edf1f5}.sweep-table input{padding:8px;border-radius:8px}
 .sweep-table .remove{border:0;background:none;color:#9aa7b5;font-size:19px}
 .training-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 textarea{resize:vertical;min-height:82px}
@@ -89,12 +89,62 @@ body.view-notes main,body.view-history main{max-width:1000px}
 @media(min-width:1050px){.layout{grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr)}}
 @media(max-width:390px){.shiftbar{grid-template-columns:1fr}.shiftbar .field:first-child{grid-column:auto}.training-grid{grid-template-columns:1fr}.brand h1{font-size:17px}}
 @media (orientation:landscape) and (max-height:600px){header{padding-top:8px;padding-bottom:8px}.brand h1{font-size:16px}main{padding-top:9px}.shiftbar{padding:8px}.cardhead{padding:8px 12px}.cardbody{padding:8px 12px}.task{padding:5px 0}}
+
+/* Walmart OPD visual refresh */
+:root{
+ --blue:#0071ce;--blue2:#e7f3ff;--ink:#142b45;--muted:#58718a;
+ --line:#d6e4f1;--bg:#f2f8fd;--white:#fff;--gold:#ffc220;
+ --green:#16834a;--red:#bd3d42;--radius:17px;
+}
+body{background:linear-gradient(180deg,#eaf5ff 0,#f5f9fd 230px,var(--bg) 100%);color:var(--ink)}
+header{background:linear-gradient(112deg,#004c91 0%,#006fc9 62%,#0784dc 100%);border-bottom:4px solid var(--gold);box-shadow:0 5px 18px #003b7026}
+.brand{gap:12px}.spark{width:39px;height:39px;border-radius:50%;background:#ffc220;color:#004c91;font-size:25px;box-shadow:0 0 0 4px #ffffff20}
+.brand h1{font-size:20px;letter-spacing:-.025em}.brand small{font-size:10px;letter-spacing:.13em;font-weight:800;color:#e4f3ff}
+header button{border:1px solid #ffffff70;background:#ffffff14;border-radius:999px;padding:9px 13px;transition:background .18s,border-color .18s}
+header button:hover{background:#ffffff2b;border-color:#fff}
+main{gap:17px}
+.shiftbar{background:#fff;border:1px solid #d4e6f5;border-top:4px solid var(--gold);border-radius:16px;box-shadow:0 5px 16px #0b4f8210;padding:14px}
+.field label,.small-label{color:#42627f;font-size:10px;letter-spacing:.11em}
+input,textarea,select{border:1px solid #cbddeb;border-radius:11px;background:#fbfdff;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#0071ce;box-shadow:0 0 0 3px #0071ce20}
+.card,.notes-panel,.history-panel{border:1px solid #d6e5f2;border-radius:17px;box-shadow:0 5px 18px #0b4f820c}
+.cardhead{background:linear-gradient(90deg,#f1f8ff,#fff 72%);border-bottom:1px solid #dfebf5;padding:14px 16px}
+.cardhead h2{color:#174b78;font-size:13px;letter-spacing:.075em}
+.num{background:#0071ce;color:#fff;border-radius:50%;box-shadow:0 2px 5px #0071ce2b}
+.cardbody{padding:14px 16px}
+.task{border-bottom-color:#e7eff6;padding:10px 1px}
+.task input[type=checkbox]{accent-color:#0071ce}
+.task.done span{color:#8a9baa}
+.progress{background:#e6eff7;height:8px}.progress>i{background:linear-gradient(90deg,#0071ce,#20a45b);border-radius:99px}
+.progress-label{color:#45627e;font-weight:700}
+.hint,.status{color:#617a91}
+.inline-note{background:#fff8e5;border-left:4px solid var(--gold);color:#4d5f70;border-radius:9px}
+.btn{background:#0071ce;border-radius:999px;box-shadow:0 2px 5px #005da51a;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e7f3ff;color:#0063ad;box-shadow:none}
+.btn.ghost{background:#f0f6fb;color:#31516e;box-shadow:none}.btn.danger{background:#fff0f0;color:#b52f38;box-shadow:none}
+.sweep-box{background:#f7fbff;border:1px solid #d8e8f5;border-radius:14px}
+.sweep-table th{color:#42627f;border-bottom-color:#d6e5f2}
+.sweep-table td{border-bottom-color:#e7eff6}
+.sweep-table input{background:#fff}
+.summary,.history-detail{background:#f3f8fd;border-color:#cbddeb;border-radius:13px;color:#213e59}
+.history-item{border-color:#d7e6f2;border-radius:14px}
+.history-pill{background:#e4f2ff;color:#0063ad}
+.note-editor{background:#f5faff;border-color:#d5e5f2}
+.note-card{border-color:#d6e4ef;border-radius:15px;box-shadow:0 3px 10px #0b4f820a}
+.notes-empty{border-color:#cbddeb}
+.foot{color:#688198}
+@media(max-width:760px){
+ header{padding-top:12px;padding-bottom:12px}
+ .brand h1{font-size:18px}
+ header button{padding:8px 10px}
+}
+
 </style>
 </head>
 <body>
 <header>
  <div class="top">
-  <div class="brand"><div class="spark">✦</div><div><h1>OPD Shift Desk</h1><small>SUPERVISOR CHECKLIST & HANDOFF</small></div></div>
+  <div class="brand"><div class="spark">✣</div><div><h1>OPD Shift Desk</h1><small>ONLINE PICKUP & DELIVERY · SHIFT COMMAND</small></div></div>
   <div class="row" style="justify-content:flex-end"><button id="notesBtn" type="button">▧ Notes</button><button id="historyBtn" type="button">▤ History</button><button id="newShift" type="button">＋ New shift</button></div>
  </div>
 </header>
@@ -182,6 +232,12 @@ body.view-notes main,body.view-history main{max-width:1000px}
     <div class="cardbody">
      <label class="task"><input type="checkbox" data-task="review_tasks"><span>Daily tasks completed or outstanding items identified</span></label>
      <label class="task"><input type="checkbox" data-task="review_communicated"><span>Outstanding items communicated to management</span></label>
+     <div class="sweep-box" style="margin-top:14px">
+      <div class="sweep-title"><strong>End-of-shift security sweep assignments</strong><span id="exitSweepCount" class="hint">0/3 assigned</span></div>
+      <p class="hint" style="margin:5px 0 10px">Assign at least 3 TAs to Security Sweep before leaving. Enter the scheduled time and TA name for each assignment.</p>
+      <table class="sweep-table"><thead><tr><th style="width:35%">Time</th><th>TA name</th><th></th></tr></thead><tbody id="exitSweepRows"></tbody></table>
+      <div class="actions" style="margin-top:10px"><button class="btn secondary" id="addExitSweep" type="button">＋ Add assignment</button></div>
+     </div>
      <label class="small-label" for="carryover" style="margin-top:10px">Items to carry over</label>
      <textarea id="carryover" placeholder="What still needs attention? Who owns the follow-up?"></textarea>
     </div>
@@ -212,10 +268,11 @@ const notesKey='opd-shift-desk-notes-v1';
 let personalNotes=[];let editingNoteId=null;let selectedNoteColor='yellow';
 const fields=['shiftDate','arrival','shift','carryover','managerEmail'];
 let sweeps=[];
+let exitSweeps=[{time:'',name:''},{time:'',name:''},{time:'',name:''}];
 let shiftHistory=[];
 function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function save(){
- const data={fields:{},checks:{},sweeps};
+ const data={fields:{},checks:{},sweeps,exitSweeps};
  fields.forEach(id=>data.fields[id]=$('#'+id).value);
  $$('[data-task]').forEach(x=>data.checks[x.dataset.task]=x.checked);
  try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){}
@@ -227,8 +284,10 @@ function load(){
  if(!$('#shiftDate').value)$('#shiftDate').value=localDate();
  $$('[data-task]').forEach(x=>x.checked=!!(data.checks&&data.checks[x.dataset.task]));
  sweeps=Array.isArray(data.sweeps)?data.sweeps:[];
+ exitSweeps=Array.isArray(data.exitSweeps)?data.exitSweeps:[{time:'',name:''},{time:'',name:''},{time:'',name:''}];
+ while(exitSweeps.length<3)exitSweeps.push({time:'',name:''});
  try{shiftHistory=JSON.parse(localStorage.getItem(storeKey+'-history')||'[]')}catch(e){shiftHistory=[]}
- renderSweeps();updateProgress();renderHistory();
+ renderSweeps();renderExitSweeps();updateProgress();renderHistory();
 }
 function updateProgress(){
  $$('[data-section]').forEach(card=>{
@@ -248,6 +307,20 @@ function renderSweeps(){
  });
  $('#sweepCount').textContent=`${sweeps.length} ${sweeps.length===1?'entry':'entries'}`;
 }
+function renderExitSweeps(){
+ const tbody=$('#exitSweepRows');tbody.innerHTML='';
+ exitSweeps.forEach((s,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input aria-label="End-of-shift sweep time ${i+1}" type="time" value="${s.time||''}" data-exit-sweep-time="${i}"></td><td><input aria-label="End-of-shift TA name ${i+1}" placeholder="Associate name" value="${escapeHtml(s.name||'')}" data-exit-sweep-name="${i}"></td><td><button class="remove" type="button" data-exit-remove="${i}" aria-label="Remove assignment" ${exitSweeps.length<=3?'disabled':''}>×</button></td>`;
+  tbody.appendChild(tr);
+ });
+ updateExitSweepCount();
+}
+function updateExitSweepCount(){
+ const assigned=exitSweeps.filter(s=>s.time&&s.name).length;
+ $('#exitSweepCount').textContent=`${assigned}/3 assigned`;
+}
+function addExitSweep(){exitSweeps.push({time:'',name:''});renderExitSweeps();save();}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addSweep(time=''){
  sweeps.push({time,name:''});renderSweeps();save();
@@ -264,16 +337,17 @@ function makeEmail(){
  const date=$('#shiftDate').value||'Date not entered',shift=$('#shift').value||'Shift not entered',arrival=$('#arrival').value||'Not entered';
  const checks=$$('[data-task]'),done=checks.filter(x=>x.checked).length;
  const sweepText=sweeps.filter(s=>s.time||s.name).map(s=>`• ${s.time||'Time not entered'} — ${s.name||'TA not entered'}`).join('\n')||'• No sweep assignments recorded';
+ const exitSweepText=exitSweeps.filter(s=>s.time||s.name).map(s=>`• ${s.time||'Time not entered'} — ${s.name||'TA not entered'}`).join('\n')||'• No end-of-shift assignments recorded';
  const completed=completedLabels().map(x=>'• '+x).join('\n')||'• None checked';
  const pending=pendingLabels().map(x=>'• '+x).join('\n')||'• None — all checklist items checked';
  const carry=$('#carryover').value.trim()||'None recorded';
- const body=`OPD SHIFT TURNOVER\nDate: ${date}\nShift: ${shift}\nArrival: ${arrival}\nChecklist progress: ${done}/${checks.length} items checked\n\nCOMPLETED\n${completed}\n\nSTILL OPEN / NEEDS FOLLOW-UP\n${pending}\n\nSECURITY SWEEP ASSIGNMENTS\n${sweepText}\n\nITEMS TO CARRY OVER\n${carry}\n\nThank you,\nOPD Supervisor`;
+ const body=`OPD SHIFT TURNOVER\nDate: ${date}\nShift: ${shift}\nArrival: ${arrival}\nChecklist progress: ${done}/${checks.length} items checked\n\nCOMPLETED\n${completed}\n\nSTILL OPEN / NEEDS FOLLOW-UP\n${pending}\n\nSECURITY SWEEP ASSIGNMENTS\n${sweepText}\n\nEND-OF-SHIFT SECURITY SWEEP ASSIGNMENTS\n${exitSweepText}\n\nITEMS TO CARRY OVER\n${carry}\n\nThank you,\nOPD Supervisor`;
  const subject=`OPD Shift Turnover — ${date} — ${shift}`;
  return {subject,body};
 }
 
 function currentSnapshot(){
- const email=makeEmail(),data={fields:{},checks:{},sweeps:JSON.parse(JSON.stringify(sweeps)),subject:email.subject,body:email.body,savedAt:new Date().toISOString()};
+ const email=makeEmail(),data={fields:{},checks:{},sweeps:JSON.parse(JSON.stringify(sweeps)),exitSweeps:JSON.parse(JSON.stringify(exitSweeps)),subject:email.subject,body:email.body,savedAt:new Date().toISOString()};
  fields.forEach(id=>data.fields[id]=$('#'+id).value);
  $$('[data-task]').forEach(x=>data.checks[x.dataset.task]=x.checked);
  data.date=$('#shiftDate').value||localDate();data.shift=$('#shift').value||'Shift not entered';
@@ -323,7 +397,8 @@ function restoreHistory(i){
  fields.forEach(id=>$('#'+id).value=s.fields?.[id]??'');
  $$('[data-task]').forEach(x=>x.checked=!!s.checks?.[x.dataset.task]);
  sweeps=Array.isArray(s.sweeps)?JSON.parse(JSON.stringify(s.sweeps)):[];
- renderSweeps();save();$('#historyPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+ exitSweeps=Array.isArray(s.exitSweeps)?JSON.parse(JSON.stringify(s.exitSweeps)):[{time:'',name:''},{time:'',name:''},{time:'',name:''}];while(exitSweeps.length<3)exitSweeps.push({time:'',name:''});
+ renderSweeps();renderExitSweeps();save();$('#historyPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
 }
 
 const notePalette={yellow:'#fff2b8',green:'#d9f2df',blue:'#dcecff',pink:'#ffe0e8',purple:'#eee3ff',white:'#ffffff'};
@@ -347,6 +422,14 @@ $('#sweepRows').addEventListener('input',e=>{
 $('#sweepRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){sweeps.splice(+b.dataset.remove,1);renderSweeps();save()}});
 $('#addSweep').addEventListener('click',()=>addSweep());
 $('#addNext').addEventListener('click',addNext);
+$('#exitSweepRows').addEventListener('input',e=>{
+ const t=e.target.closest('[data-exit-sweep-time]'),n=e.target.closest('[data-exit-sweep-name]');
+ if(t)exitSweeps[+t.dataset.exitSweepTime].time=t.value;
+ if(n)exitSweeps[+n.dataset.exitSweepName].name=n.value;
+ updateExitSweepCount();save();
+});
+$('#exitSweepRows').addEventListener('click',e=>{const b=e.target.closest('[data-exit-remove]');if(b&&exitSweeps.length>3){exitSweeps.splice(+b.dataset.exitRemove,1);renderExitSweeps();save()}});
+$('#addExitSweep').addEventListener('click',addExitSweep);
 $('#historyBtn').addEventListener('click',()=>{document.body.classList.remove('view-notes');document.body.classList.add('view-history');$('#historyPanel').classList.add('open');$('#notesPanel').classList.remove('open');renderHistory();window.scrollTo({top:0,behavior:'smooth'})});
 $('#saveHistory').addEventListener('click',()=>saveToHistory(true));
 $('#closeHistoryDetail').addEventListener('click',()=>$('#historyDetail').style.display='none');
@@ -360,7 +443,7 @@ $('#sendEmail').addEventListener('click',()=>{
 $('#newShift').addEventListener('click',()=>{
  if(!confirm('Start a new shift? Your current shift will first be saved to history, then the shift checklist will be cleared. Your separate personal notes will be kept.'))return;
  saveToHistory(false);
- localStorage.removeItem(storeKey);sweeps=[];fields.forEach(id=>$('#'+id).value='');$$('[data-task]').forEach(x=>x.checked=false);$('#shiftDate').value=localDate();renderSweeps();save();$('#emailPreview').textContent='Your shift turnover summary will appear here.';
+ localStorage.removeItem(storeKey);sweeps=[];exitSweeps=[{time:'',name:''},{time:'',name:''},{time:'',name:''}];fields.forEach(id=>$('#'+id).value='');$$('[data-task]').forEach(x=>x.checked=false);$('#shiftDate').value=localDate();renderSweeps();renderExitSweeps();save();$('#emailPreview').textContent='Your shift turnover summary will appear here.';
 });
 $('#notesBtn').addEventListener('click',()=>{document.body.classList.remove('view-history');document.body.classList.add('view-notes');$('#notesPanel').classList.add('open');$('#historyPanel').classList.remove('open');renderNotes();window.scrollTo({top:0,behavior:'smooth'})});
 $$('[data-back-checklist]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('view-notes','view-history');$('#notesPanel').classList.remove('open');$('#historyPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}));
